@@ -162,11 +162,11 @@
 
 <!-- NAV -->
 <nav class="sticky top-0 bg-[#F3EDE2]/90 backdrop-blur-md border-b border-[var(--line)] z-40">
-  <div class="max-w-6xl mx-auto px-5 md:px-6 py-3 md:py-4 flex justify-between items-center">
+  <div class="max-w-6xl mx-auto px-5 md:px-6 py-3 md:py-4 flex justify-between items-center gap-4">
     <a href="#" class="transition-opacity hover:opacity-80 block shrink-0">
       <img src="MittiLogo-cropped.png" alt="Mitti Logo" class="h-16 sm:h-20 md:h-24 w-auto object-contain object-left">
     </a>
-    <div class="hidden lg:flex space-x-8 text-[11px] tracking-[0.18em] uppercase font-semibold text-[var(--ink-soft)]">
+    <div class="hidden xl:flex space-x-6 text-[11px] tracking-[0.16em] uppercase font-semibold text-[var(--ink-soft)]">
       <a href="#about" class="hover:text-[var(--celadon-dark)] transition-colors">The Studio</a>
       <a href="#studio-tour" class="hover:text-[var(--celadon-dark)] transition-colors">Studio Tour</a>
       <a href="#workshops" class="hover:text-[var(--celadon-dark)] transition-colors">Workshops</a>
@@ -176,7 +176,10 @@
       <a href="#custom-sessions" class="hover:text-[var(--celadon-dark)] transition-colors">Group Events</a>
       <a href="#faq" class="hover:text-[var(--celadon-dark)] transition-colors">FAQ</a>
     </div>
-    <a href="https://wa.me/918277292337" target="_blank" rel="noopener noreferrer" class="hidden lg:inline-flex btn-whatsapp">Book via WhatsApp</a>
+    <div class="hidden lg:flex items-center gap-2.5 shrink-0">
+      <a href="https://forms.gle/8tmBSaus2SWtknm78" target="_blank" rel="noopener noreferrer" class="btn-outline !py-2.5 !px-4 !text-[11px]">📋 Booking Enquiry Form</a>
+      <a href="https://wa.me/918277292337" target="_blank" rel="noopener noreferrer" class="btn-whatsapp !py-2.5 !px-4 !text-[11px]">Book via WhatsApp</a>
+    </div>
     <button id="menu-toggle" class="lg:hidden flex flex-col gap-[6px] p-2 -mr-2" aria-label="Toggle menu" aria-expanded="false">
       <span class="menu-line"></span><span class="menu-line"></span><span class="menu-line"></span>
     </button>
@@ -191,7 +194,10 @@
       <a href="#products" class="menu-link py-3 border-b border-[var(--line)]">Custom Orders</a>
       <a href="#custom-sessions" class="menu-link py-3 border-b border-[var(--line)]">Group Events</a>
       <a href="#faq" class="menu-link py-3">FAQ</a>
-      <a href="https://wa.me/918277292337" target="_blank" rel="noopener noreferrer" class="btn-whatsapp mt-4 justify-center">💬 Chat on WhatsApp</a>
+      <div class="mt-4 flex flex-col sm:flex-row gap-3">
+        <a href="https://forms.gle/8tmBSaus2SWtknm78" target="_blank" rel="noopener noreferrer" class="btn-primary justify-center flex-1">📋 Booking Enquiry Form</a>
+        <a href="https://wa.me/918277292337" target="_blank" rel="noopener noreferrer" class="btn-whatsapp justify-center flex-1">💬 Chat on WhatsApp</a>
+      </div>
     </div>
   </div>
 </nav>
@@ -217,8 +223,9 @@
         <p class="font-display italic text-base text-[var(--ink)] leading-snug">"The pot is nice. But what people actually remember is the two hours they spent not looking at their phone."</p>
         <p class="text-[11px] font-semibold uppercase tracking-widest text-[var(--ink-soft)] mt-2">— Priya, Founder</p>
       </blockquote>
-      <div class="pt-2 flex flex-wrap gap-4 items-center">
+      <div class="pt-2 flex flex-wrap gap-3 sm:gap-4 items-center">
         <a href="#workshops" class="btn-primary">Explore Our Workshops ↓</a>
+        <a href="https://forms.gle/8tmBSaus2SWtknm78" target="_blank" rel="noopener noreferrer" class="btn-outline">📋 Booking Enquiry Form</a>
         <a href="https://maps.app.goo.gl/CSHZicRRCuukH1Nw6" target="_blank" rel="noopener noreferrer" class="btn-outline">📍 Studio Map</a>
       </div>
     </div>
@@ -339,12 +346,13 @@
 
 <!-- WORKSHOPS -->
 <section id="workshops" class="max-w-6xl mx-auto px-5 md:px-6 py-20 md:py-24 space-y-14">
-  <div class="flex flex-col md:flex-row justify-between items-baseline gap-3 border-b border-[var(--line)] pb-6 fade-up">
+  <div class="flex flex-col md:flex-row justify-between items-start md:items-end gap-4 border-b border-[var(--line)] pb-6 fade-up">
     <div>
       <span class="eyebrow mb-2 block w-fit">Curated Journeys</span>
       <h2 class="text-3xl font-display font-light text-[var(--ink)]">Studio Workshop Experiences</h2>
+      <p class="text-xs text-[var(--ink-soft)] uppercase tracking-widest font-semibold mt-2">Intimate Batches • Guided Personally by Priya</p>
     </div>
-    <p class="text-xs text-[var(--ink-soft)] uppercase tracking-widest font-semibold">Intimate Batches • Guided Personally by Priya</p>
+    <a href="https://forms.gle/8tmBSaus2SWtknm78" target="_blank" rel="noopener noreferrer" class="btn-primary shrink-0">📋 Booking Enquiry Form</a>
   </div>
 
   <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
@@ -729,7 +737,7 @@
     <div class="space-y-3">
       <h4 class="text-white uppercase tracking-widest font-bold text-[10px]">Studio Coordinates</h4>
       <p class="text-gray-500">Pre-booking is mandatory to ensure single-wheel allocation.</p>
-      <a href="https://forms.gle/8tmBSaus2SWtknm78" target="_blank" rel="noopener noreferrer" class="inline-block bg-[var(--ember)] text-white text-[10px] font-bold uppercase px-4 py-2.5 rounded-full shadow-sm hover:bg-[#984c29] transition-colors">Submit Booking Enquiry Form</a>
+      <a href="https://forms.gle/8tmBSaus2SWtknm78" target="_blank" rel="noopener noreferrer" class="inline-block bg-[var(--ember)] text-white text-[10px] font-bold uppercase px-4 py-2.5 rounded-full shadow-sm hover:bg-[#984c29] transition-colors">📋 Booking Enquiry Form</a>
     </div>
   </div>
   <div class="max-w-6xl mx-auto px-5 md:px-6 pt-12 mt-12 border-t border-white/10 flex flex-col sm:flex-row justify-between text-[11px] text-gray-600">
