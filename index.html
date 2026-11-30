@@ -90,6 +90,70 @@
   @media (prefers-reduced-motion: reduce){
     .fade-up{ opacity:1; transform:none; transition:none; }
   }
+
+  /* ===== Workshop experience cards (evenly aligned) ===== */
+  .xp-grid{ row-gap: 0; }
+  .xp-card{
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-bottom: 1.25rem;
+  }
+  .xp-head{
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding-bottom: 0.625rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .xp-title{
+    flex: 1 1 auto;
+    min-width: 0;
+    margin: 0;
+    font-size: 0.9375rem;
+    line-height: 1.3;
+    font-weight: 700;
+    color: var(--ink);
+    text-wrap: balance;
+  }
+  .xp-nowrap{ white-space: nowrap; }
+  .xp-tag{
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    white-space: nowrap;
+    padding: 0.25rem 0.625rem;
+    border-radius: 999px;
+    font-size: 0.5625rem;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--celadon-dark);
+    background: var(--celadon-tint);
+  }
+  .xp-tag .xp-emoji{ font-size: 0.8125rem; line-height: 1; }
+  .xp-body{
+    margin: 0;
+    font-size: 0.8125rem;
+    line-height: 1.65;
+    color: var(--ink-soft);
+  }
+  /* Modern browsers: headers and bodies line up across neighbouring cards */
+  @supports (grid-template-rows: subgrid){
+    .xp-grid .xp-card{
+      display: grid;
+      grid-template-rows: subgrid;
+      grid-row: span 2;
+      row-gap: 0.75rem;
+      align-content: start;
+    }
+  }
+  @media (max-width: 380px){
+    .xp-head{ flex-wrap: wrap; }
+  }
 </style>
 </head>
 <body class="antialiased selection:bg-[#6E8570]/20 selection:text-[#2A2622]">
@@ -284,49 +348,56 @@
   </div>
 
   <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-    <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-5">
-      <div class="space-y-2 card p-5 fade-up">
-        <div class="flex justify-between items-baseline border-b border-[var(--line)] pb-1.5">
-          <h3 class="text-sm font-bold text-[var(--ink)]">One-Time Pottery Experience | 2 Hours</h3>
-          <span class="text-[9px] text-[var(--celadon-dark)] font-bold uppercase tracking-wider bg-[var(--celadon-tint)] px-2 py-0.5 rounded-full">❤️ Relax</span>
+    <div class="xp-grid lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-x-5 items-stretch">
+
+      <div class="xp-card card p-5 fade-up">
+        <div class="xp-head">
+          <h3 class="xp-title">One-Time Pottery Experience <span class="xp-nowrap">| 2 Hours</span></h3>
+          <span class="xp-tag"><span class="xp-emoji">❤️</span>Relax</span>
         </div>
-        <p class="text-xs text-[var(--ink-soft)] leading-relaxed">Enjoy a guided, two-hour pottery experience exploring both hand-building and the potter's wheel. Create something inspired by your imagination or our collection of ideas, and try throwing your very own pot with our guidance. Want to take your creations home? Opt for glazing and firing to turn your handmade pieces into finished ceramics to cherish!</p>
+        <p class="xp-body">Enjoy a guided, two-hour pottery experience exploring both hand-building and the potter's wheel. Create something inspired by your imagination or our collection of ideas, and try throwing your very own pot with our guidance. Want to take your creations home? Opt for glazing and firing to turn your handmade pieces into finished ceramics to cherish!</p>
       </div>
-      <div class="space-y-2 card p-5 fade-up">
-        <div class="flex justify-between items-baseline border-b border-[var(--line)] pb-1.5">
-          <h3 class="text-sm font-bold text-[var(--ink)]">Clay Dates for Couples | 2 Hours</h3>
-          <span class="text-[9px] text-[var(--ink-soft)] font-semibold tracking-widest uppercase">💕 Bond</span>
+
+      <div class="xp-card card p-5 fade-up">
+        <div class="xp-head">
+          <h3 class="xp-title">Clay Dates for Couples <span class="xp-nowrap">| 2 Hours</span></h3>
+          <span class="xp-tag"><span class="xp-emoji">💕</span>Bond</span>
         </div>
-        <p class="text-xs text-[var(--ink-soft)] leading-relaxed">Enjoy two hours of exclusive studio time with your partner! Get creative with hand-building and the potter's wheel, enjoy some fun-filled couple games and make something together. Capture beautiful memories along the way with photos in our aesthetic studio, garden and favourite swings. A date that's a little different, and a lot more memorable!</p>
+        <p class="xp-body">Enjoy two hours of exclusive studio time with your partner! Get creative with hand-building and the potter's wheel, enjoy some fun-filled couple games and make something together. Capture beautiful memories along the way with photos in our aesthetic studio, garden and favourite swings. A date that's a little different, and a lot more memorable!</p>
       </div>
-      <div class="space-y-2 card p-5 fade-up">
-        <div class="flex justify-between items-baseline border-b border-[var(--line)] pb-1.5">
-          <h3 class="text-sm font-bold text-[var(--ink)]">Pre/Post Wedding Photoshoot | 2 Hours</h3>
-          <span class="text-[9px] text-[var(--ink-soft)] font-semibold tracking-widest uppercase">👨‍👩‍👧 Memories</span>
+
+      <div class="xp-card card p-5 fade-up">
+        <div class="xp-head">
+          <h3 class="xp-title">Pre/Post Wedding Photoshoot <span class="xp-nowrap">| 2 Hours</span></h3>
+          <span class="xp-tag"><span class="xp-emoji">👨‍👩‍👧</span>Memories</span>
         </div>
-        <p class="text-xs text-[var(--ink-soft)] leading-relaxed">Turn your photoshoot into a beautiful pottery-inspired experience! Enjoy exclusive access to our aesthetic, romantic studio, complete with thoughtful props, pre-created ceramic pieces and picture-perfect corners. Play with clay, create on the potter's wheel or pose with our pottery creations. From our charming swings to the garden spaces, there's plenty to make your pictures special. Just bring your photographer, and we'll take care of the rest. Leave with beautiful memories, captured forever!</p>
+        <p class="xp-body">Turn your photoshoot into a beautiful pottery-inspired experience! Enjoy exclusive access to our aesthetic, romantic studio, complete with thoughtful props, pre-created ceramic pieces and picture-perfect corners. Play with clay, create on the potter's wheel or pose with our pottery creations. From our charming swings to the garden spaces, there's plenty to make your pictures special. Just bring your photographer, and we'll take care of the rest. Leave with beautiful memories, captured forever!</p>
       </div>
-      <div class="space-y-2 card p-5 fade-up">
-        <div class="flex justify-between items-baseline border-b border-[var(--line)] pb-1.5">
-          <h3 class="text-sm font-bold text-[var(--ink)]">Make Your Own Gifts</h3>
-          <span class="text-[9px] text-[var(--celadon-dark)] font-bold uppercase tracking-wider bg-[var(--celadon-tint)] px-2 py-0.5 rounded-full">🎁 Gift</span>
+
+      <div class="xp-card card p-5 fade-up">
+        <div class="xp-head">
+          <h3 class="xp-title">Make Your Own Gifts</h3>
+          <span class="xp-tag"><span class="xp-emoji">🎁</span>Gift</span>
         </div>
-        <p class="text-xs text-[var(--ink-soft)] leading-relaxed">Skip ordinary gift items. Learn to craft personalized, long-lasting custom ceramic keepsakes to commemorate important milestones for the people you love.</p>
+        <p class="xp-body">Skip ordinary gift items. Learn to craft personalized, long-lasting custom ceramic keepsakes to commemorate important milestones for the people you love.</p>
       </div>
-      <div class="space-y-2 card p-5 fade-up">
-        <div class="flex justify-between items-baseline border-b border-[var(--line)] pb-1.5">
-          <h3 class="text-sm font-bold text-[var(--ink)]">Summer & Holidays</h3>
-          <span class="text-[9px] text-[var(--ink-soft)] font-semibold tracking-widest uppercase">🏺 Bond</span>
+
+      <div class="xp-card card p-5 fade-up">
+        <div class="xp-head">
+          <h3 class="xp-title">Summer &amp; Holidays</h3>
+          <span class="xp-tag"><span class="xp-emoji">🏺</span>Bond</span>
         </div>
-        <p class="text-xs text-[var(--ink-soft)] leading-relaxed">Fun-filled, hands-on pottery sessions where kids explore clay, learn new skills and let their creativity flow. Give your child a holiday full of creativity and fun.</p>
+        <p class="xp-body">Fun-filled, hands-on pottery sessions where kids explore clay, learn new skills and let their creativity flow. Give your child a holiday full of creativity and fun.</p>
       </div>
-      <div class="space-y-2 card p-5 fade-up">
-        <div class="flex justify-between items-baseline border-b border-[var(--line)] pb-1.5">
-          <h3 class="text-sm font-bold text-[var(--ink)]">Bespoke Dining Sets</h3>
-          <span class="text-[9px] text-[var(--ink-soft)] font-semibold tracking-widest uppercase">🏺 Master</span>
+
+      <div class="xp-card card p-5 fade-up">
+        <div class="xp-head">
+          <h3 class="xp-title">Bespoke Dining Sets</h3>
+          <span class="xp-tag"><span class="xp-emoji">🏺</span>Master</span>
         </div>
-        <p class="text-xs text-[var(--ink-soft)] leading-relaxed">Elevate your homeware. Build a uniform set of bespoke artisan plates, soup bowls, and serving dishes patterned explicitly to match your dining room aesthetics.</p>
+        <p class="xp-body">Elevate your homeware. Build a uniform set of bespoke artisan plates, soup bowls, and serving dishes patterned explicitly to match your dining room aesthetics.</p>
       </div>
+
     </div>
 
     <div class="lg:col-span-5 card p-6 space-y-4 fade-up">
