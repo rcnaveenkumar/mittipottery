@@ -139,9 +139,39 @@
   .also-card{ display:flex; align-items:center; gap:1rem; padding:1rem 1.25rem; border-radius:18px; transition: border-color .3s ease, transform .3s ease; }
   .also-card:hover{ border-color: var(--celadon); transform: translateY(-2px); }
   .also-icon{ flex:0 0 auto; width:2.5rem; height:2.5rem; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:1.125rem; background: var(--paper-deep); }
+
+  /* ===== Session Journey / What to Expect ===== */
+  .step-card{
+    position: relative;
+    transition: border-color .3s ease, transform .3s ease;
+  }
+  .step-card:hover{
+    border-color: var(--celadon);
+    transform: translateY(-2px);
+  }
+  .step-badge{
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .06em;
+    background: var(--celadon-tint);
+    color: var(--celadon-dark);
+    border: 1px solid color-mix(in srgb, var(--celadon) 35%, transparent);
+  }
+  .step-badge-kiln{
+    background: var(--ember-tint);
+    color: #8A4424;
+    border-color: color-mix(in srgb, var(--ember) 35%, transparent);
+  }
+
   @media (prefers-reduced-motion: reduce){
-    .offer-card, .offer-card::after, .also-card{ transition:none; }
-    .offer-card:hover, .also-card:hover, .offer-card:hover::after{ transform:none; }
+    .offer-card, .offer-card::after, .also-card, .step-card{ transition:none; }
+    .offer-card:hover, .also-card:hover, .offer-card:hover::after, .step-card:hover{ transform:none; }
   }
 </style>
 </head>
@@ -408,6 +438,93 @@
           <p class="text-xs text-[var(--ink-soft)] leading-relaxed">Hands-on holiday sessions where kids explore clay and let their creativity flow.</p>
         </div>
         <a href="#kids" class="offer-link shrink-0" style="--o-accent: var(--celadon)">Kids' Corner →</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- WHAT TO EXPECT / SESSION JOURNEY -->
+  <div id="session-journey" class="card p-6 md:p-10 space-y-8 fade-up">
+    <div class="flex flex-col md:flex-row justify-between md:items-end gap-3 border-b border-[var(--line)] pb-6">
+      <div class="space-y-2">
+        <span class="eyebrow">What to Expect</span>
+        <h3 class="text-2xl md:text-3xl font-display font-light text-[var(--ink)]">How a Session Unfolds</h3>
+      </div>
+      <p class="text-xs md:text-sm text-[var(--ink-soft)] max-w-md leading-relaxed">
+        No prior experience needed. Whether it is your very first time touching clay or a relaxed weekend ritual, here is how your time at Mitti flows.
+      </p>
+    </div>
+
+    <!-- Phase 1: Inside Your 2-Hour Session -->
+    <div class="space-y-4">
+      <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-[var(--celadon-dark)]">Part I · Inside Your 2-Hour Studio Session</p>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+        <div class="step-card bg-[var(--paper)]/70 border border-[var(--line)] rounded-2xl p-5 flex flex-col justify-between space-y-3">
+          <div class="space-y-2.5">
+            <span class="step-badge">01</span>
+            <h4 class="font-display text-base text-[var(--ink)] font-medium leading-snug">Settle In &amp; Meet the Clay</h4>
+            <p class="text-xs text-[var(--ink-soft)] leading-relaxed">Arrive, unwind to good music in our sunlit studio, and learn the story of clay and how raw earth turns into lasting ceramics.</p>
+          </div>
+        </div>
+
+        <div class="step-card bg-[var(--paper)]/70 border border-[var(--line)] rounded-2xl p-5 flex flex-col justify-between space-y-3">
+          <div class="space-y-2.5">
+            <span class="step-badge">02</span>
+            <h4 class="font-display text-base text-[var(--ink)] font-medium leading-snug">Browse &amp; Imagine</h4>
+            <p class="text-xs text-[var(--ink-soft)] leading-relaxed">Not sure what to make? Flip through our studio idea album and curated pottery books to choose a form and style that inspires you.</p>
+          </div>
+        </div>
+
+        <div class="step-card bg-[var(--paper)]/70 border border-[var(--line)] rounded-2xl p-5 flex flex-col justify-between space-y-3">
+          <div class="space-y-2.5">
+            <span class="step-badge">03</span>
+            <h4 class="font-display text-base text-[var(--ink)] font-medium leading-snug">Hand-Build With Clay</h4>
+            <p class="text-xs text-[var(--ink-soft)] leading-relaxed">Knead, play, and shape raw clay with your hands—sculpting either an expressive art form or a functional everyday piece.</p>
+          </div>
+        </div>
+
+        <div class="step-card bg-[var(--paper)]/70 border border-[var(--line)] rounded-2xl p-5 flex flex-col justify-between space-y-3">
+          <div class="space-y-2.5">
+            <span class="step-badge">04</span>
+            <h4 class="font-display text-base text-[var(--ink)] font-medium leading-snug">Spin on the Wheel</h4>
+            <p class="text-xs text-[var(--ink-soft)] leading-relaxed">Take your turn on the potter's wheel with Priya guiding your hands to centre, open, and throw your own unique vessel.</p>
+          </div>
+        </div>
+
+        <div class="step-card bg-[var(--paper)]/70 border border-[var(--line)] rounded-2xl p-5 flex flex-col justify-between space-y-3 sm:col-span-2 lg:col-span-1">
+          <div class="space-y-2.5">
+            <span class="step-badge">05</span>
+            <h4 class="font-display text-base text-[var(--ink)] font-medium leading-snug">Finalise Your Pieces</h4>
+            <p class="text-xs text-[var(--ink-soft)] leading-relaxed">Refine edges, add personal carvings or textures, and select the creations you would like us to fire and preserve.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Phase 2: After Your Session (The Kiln Journey) -->
+    <div class="space-y-4 pt-2 border-t border-dashed border-[var(--line)]">
+      <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-[#8A4424]">Part II · After Your Session (The Kiln Journey)</p>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="step-card bg-[var(--paper-deep)]/55 border border-[var(--line)] rounded-2xl p-5 flex items-start gap-4">
+          <span class="step-badge step-badge-kiln shrink-0 mt-0.5">06</span>
+          <div class="space-y-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <h4 class="font-display text-base text-[var(--ink)] font-medium">Return to Paint &amp; Glaze</h4>
+              <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[var(--ember-tint)] text-[#8A4424]">Optional · ~1 Week Later</span>
+            </div>
+            <p class="text-xs text-[var(--ink-soft)] leading-relaxed">Once your pieces dry, drop back in to paint or glaze them yourself—or let our studio finish them for you.</p>
+          </div>
+        </div>
+
+        <div class="step-card bg-[var(--paper-deep)]/55 border border-[var(--line)] rounded-2xl p-5 flex items-start gap-4">
+          <span class="step-badge step-badge-kiln shrink-0 mt-0.5">07</span>
+          <div class="space-y-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <h4 class="font-display text-base text-[var(--ink)] font-medium">Collect Your Finished Art</h4>
+              <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-white text-[var(--ink-soft)] border border-[var(--line)]">3–4 Weeks Later</span>
+            </div>
+            <p class="text-xs text-[var(--ink-soft)] leading-relaxed">After the final high-temperature glaze firing, come pick up your completed, food-safe ceramic pieces to use and cherish at home.</p>
+          </div>
+        </div>
       </div>
     </div>
   </div>
