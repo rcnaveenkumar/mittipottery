@@ -91,68 +91,57 @@
     .fade-up{ opacity:1; transform:none; transition:none; }
   }
 
-  /* ===== Workshop experience cards (evenly aligned) ===== */
-  .xp-grid{ row-gap: 0; }
-  .xp-card{
-    display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
-    margin-bottom: 1.25rem;
+  /* ===== Workshop offer cards ===== */
+  .offer-grid > .offer-card{ --o-accent: var(--celadon); --o-ink: var(--celadon-dark); --o-tint: var(--celadon-tint); }
+  .offer-grid > .offer-card:nth-child(2){ --o-accent: var(--ember); --o-ink: #8A4424; --o-tint: var(--ember-tint); }
+  .offer-grid > .offer-card:nth-child(3){ --o-accent: var(--gold); --o-ink: #7E6030; --o-tint: #F1E7D2; }
+  .offer-card{
+    position: relative; display: flex; flex-direction: column; overflow: hidden;
+    padding: 1.75rem 1.5rem 1.5rem; border-radius: 24px;
+    background: linear-gradient(180deg,#FFFFFF 0%, var(--card) 55%, var(--paper) 150%);
+    box-shadow: 0 1px 2px rgba(42,38,34,.04), 0 10px 26px -16px rgba(42,38,34,.26);
+    transition: opacity .7s ease, transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s ease, border-color .35s ease;
   }
-  .xp-head{
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 0.75rem;
-    padding-bottom: 0.625rem;
-    border-bottom: 1px solid var(--line);
+  .offer-card::before{
+    content:''; position:absolute; left:0; right:0; top:0; height:5px;
+    background: linear-gradient(90deg, var(--o-accent), transparent 130%);
   }
-  .xp-title{
-    flex: 1 1 auto;
-    min-width: 0;
-    margin: 0;
-    font-size: 0.9375rem;
-    line-height: 1.3;
-    font-weight: 700;
-    color: var(--ink);
-    text-wrap: balance;
+  .offer-card::after{
+    content:''; position:absolute; right:-52px; bottom:-52px; width:170px; height:170px; border-radius:50%;
+    background: repeating-radial-gradient(circle, transparent 0 9px, var(--o-accent) 9px 10px);
+    opacity:.12; pointer-events:none; transition: opacity .35s ease, transform .6s ease;
   }
-  .xp-nowrap{ white-space: nowrap; }
-  .xp-tag{
-    flex: 0 0 auto;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.3rem;
-    white-space: nowrap;
-    padding: 0.25rem 0.625rem;
-    border-radius: 999px;
-    font-size: 0.5625rem;
-    font-weight: 700;
-    line-height: 1;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--celadon-dark);
-    background: var(--celadon-tint);
+  .offer-card > *{ position:relative; z-index:1; }
+  .offer-card:hover{ transform: translateY(-5px); border-color: var(--o-accent); box-shadow: 0 2px 4px rgba(42,38,34,.05), 0 20px 38px -18px rgba(42,38,34,.32); }
+  .offer-card:hover::after{ opacity:.22; transform: rotate(40deg) scale(1.08); }
+  .offer-tag{
+    display:inline-flex; align-items:center; gap:.35rem; padding:.3125rem .75rem; border-radius:999px;
+    font-size:.625rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; line-height:1;
+    color: var(--o-ink); background: var(--o-tint); border:1px solid color-mix(in srgb, var(--o-accent) 35%, transparent);
   }
-  .xp-tag .xp-emoji{ font-size: 0.8125rem; line-height: 1; }
-  .xp-body{
-    margin: 0;
-    font-size: 0.8125rem;
-    line-height: 1.65;
-    color: var(--ink-soft);
+  .offer-tag .offer-emoji{ font-size:.8125rem; line-height:1; }
+  .offer-meta{ font-size:.6875rem; font-weight:600; letter-spacing:.12em; text-transform:uppercase; color: var(--o-ink); }
+  .offer-title{ font-family:'Fraunces',serif; font-optical-sizing:auto; font-size:1.5rem; font-weight:400; line-height:1.25; color: var(--ink); margin:0; text-wrap:balance; }
+  .offer-body{ margin:0; font-size:.875rem; line-height:1.7; color: var(--ink-soft); }
+  .offer-foot{
+    margin-top:auto; padding-top:1.1rem; border-top:1px dashed color-mix(in srgb, var(--o-accent) 45%, transparent);
+    display:flex; align-items:center; justify-content:space-between; gap:.75rem; flex-wrap:wrap;
   }
-  /* Modern browsers: headers and bodies line up across neighbouring cards */
-  @supports (grid-template-rows: subgrid){
-    .xp-grid .xp-card{
-      display: grid;
-      grid-template-rows: subgrid;
-      grid-row: span 2;
-      row-gap: 0.75rem;
-      align-content: start;
-    }
+  .offer-deal{
+    display:inline-flex; align-items:center; gap:.35rem; padding:.375rem .75rem; border-radius:999px;
+    font-size:.6875rem; font-weight:700; letter-spacing:.04em; color:#8A4424; background: var(--ember-tint);
   }
-  @media (max-width: 380px){
-    .xp-head{ flex-wrap: wrap; }
+  .offer-link{
+    margin-left:auto; font-size:.6875rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase;
+    color: var(--ink); border-bottom:2px solid var(--o-accent); padding-bottom:2px; transition: color .25s ease;
+  }
+  .offer-link:hover{ color: var(--o-ink); }
+  .also-card{ display:flex; align-items:center; gap:1rem; padding:1rem 1.25rem; border-radius:18px; transition: border-color .3s ease, transform .3s ease; }
+  .also-card:hover{ border-color: var(--celadon); transform: translateY(-2px); }
+  .also-icon{ flex:0 0 auto; width:2.5rem; height:2.5rem; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:1.125rem; background: var(--paper-deep); }
+  @media (prefers-reduced-motion: reduce){
+    .offer-card, .offer-card::after, .also-card{ transition:none; }
+    .offer-card:hover, .also-card:hover, .offer-card:hover::after{ transform:none; }
   }
 </style>
 </head>
@@ -162,11 +151,11 @@
 
 <!-- NAV -->
 <nav class="sticky top-0 bg-[#F3EDE2]/90 backdrop-blur-md border-b border-[var(--line)] z-40">
-  <div class="max-w-6xl mx-auto px-5 md:px-6 py-3 md:py-4 flex justify-between items-center gap-4">
+  <div class="max-w-6xl mx-auto px-5 md:px-6 py-3 md:py-4 flex justify-between items-center">
     <a href="#" class="transition-opacity hover:opacity-80 block shrink-0">
       <img src="MittiLogo-cropped.png" alt="Mitti Logo" class="h-16 sm:h-20 md:h-24 w-auto object-contain object-left">
     </a>
-    <div class="hidden xl:flex space-x-6 text-[11px] tracking-[0.16em] uppercase font-semibold text-[var(--ink-soft)]">
+    <div class="hidden lg:flex space-x-8 text-[11px] tracking-[0.18em] uppercase font-semibold text-[var(--ink-soft)]">
       <a href="#about" class="hover:text-[var(--celadon-dark)] transition-colors">The Studio</a>
       <a href="#studio-tour" class="hover:text-[var(--celadon-dark)] transition-colors">Studio Tour</a>
       <a href="#workshops" class="hover:text-[var(--celadon-dark)] transition-colors">Workshops</a>
@@ -176,10 +165,7 @@
       <a href="#custom-sessions" class="hover:text-[var(--celadon-dark)] transition-colors">Group Events</a>
       <a href="#faq" class="hover:text-[var(--celadon-dark)] transition-colors">FAQ</a>
     </div>
-    <div class="hidden lg:flex items-center gap-2.5 shrink-0">
-      <a href="https://forms.gle/8tmBSaus2SWtknm78" target="_blank" rel="noopener noreferrer" class="btn-outline !py-2.5 !px-4 !text-[11px]">📋 Booking Enquiry Form</a>
-      <a href="https://wa.me/918277292337" target="_blank" rel="noopener noreferrer" class="btn-whatsapp !py-2.5 !px-4 !text-[11px]">Book via WhatsApp</a>
-    </div>
+    <a href="https://wa.me/918277292337" target="_blank" rel="noopener noreferrer" class="hidden lg:inline-flex btn-whatsapp">Book via WhatsApp</a>
     <button id="menu-toggle" class="lg:hidden flex flex-col gap-[6px] p-2 -mr-2" aria-label="Toggle menu" aria-expanded="false">
       <span class="menu-line"></span><span class="menu-line"></span><span class="menu-line"></span>
     </button>
@@ -194,10 +180,7 @@
       <a href="#products" class="menu-link py-3 border-b border-[var(--line)]">Custom Orders</a>
       <a href="#custom-sessions" class="menu-link py-3 border-b border-[var(--line)]">Group Events</a>
       <a href="#faq" class="menu-link py-3">FAQ</a>
-      <div class="mt-4 flex flex-col sm:flex-row gap-3">
-        <a href="https://forms.gle/8tmBSaus2SWtknm78" target="_blank" rel="noopener noreferrer" class="btn-primary justify-center flex-1">📋 Booking Enquiry Form</a>
-        <a href="https://wa.me/918277292337" target="_blank" rel="noopener noreferrer" class="btn-whatsapp justify-center flex-1">💬 Chat on WhatsApp</a>
-      </div>
+      <a href="https://wa.me/918277292337" target="_blank" rel="noopener noreferrer" class="btn-whatsapp mt-4 justify-center">💬 Chat on WhatsApp</a>
     </div>
   </div>
 </nav>
@@ -214,7 +197,7 @@
         Hands in clay,<br><span class="italic font-normal text-[var(--ember)]">mind at peace.</span>
       </h1>
       <p class="text-sm md:text-base text-[var(--ink-soft)] max-w-lg leading-relaxed">
-        Mitti is a calm, creative studio dedicated to pottery experiences for everyone. Step away from the everyday and spend some time creating with clay. At Mitti, you can try guided wheel-throwing and hand-building experiences, whether you come on your own, with someone special, or with family and friends. All you need is a little curiosity, we'll guide you through the rest.
+        Mitti is a calm, creative studio dedicated to pottery and tactile art experiences for everyone. Slow down, create with your own hands, and feel the grounding, rewarding process of raw clay transformation.
       </p>
       <a href="https://maps.app.goo.gl/S3FF3MqC9uJK24mo9" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-xs font-semibold text-[var(--ink-soft)] hover:text-[var(--celadon-dark)] transition-colors">
         <span class="text-[var(--gold)]">★★★★★</span> 5.0 · 100+ 5-Star Google Reviews
@@ -223,9 +206,8 @@
         <p class="font-display italic text-base text-[var(--ink)] leading-snug">"The pot is nice. But what people actually remember is the two hours they spent not looking at their phone."</p>
         <p class="text-[11px] font-semibold uppercase tracking-widest text-[var(--ink-soft)] mt-2">— Priya, Founder</p>
       </blockquote>
-      <div class="pt-2 flex flex-wrap gap-3 sm:gap-4 items-center">
+      <div class="pt-2 flex flex-wrap gap-4 items-center">
         <a href="#workshops" class="btn-primary">Explore Our Workshops ↓</a>
-        <a href="https://forms.gle/8tmBSaus2SWtknm78" target="_blank" rel="noopener noreferrer" class="btn-outline">📋 Booking Enquiry Form</a>
         <a href="https://maps.app.goo.gl/CSHZicRRCuukH1Nw6" target="_blank" rel="noopener noreferrer" class="btn-outline">📍 Studio Map</a>
       </div>
     </div>
@@ -346,69 +328,91 @@
 
 <!-- WORKSHOPS -->
 <section id="workshops" class="max-w-6xl mx-auto px-5 md:px-6 py-20 md:py-24 space-y-14">
-  <div class="flex flex-col md:flex-row justify-between items-start md:items-end gap-4 border-b border-[var(--line)] pb-6 fade-up">
+  <div class="flex flex-col md:flex-row justify-between items-baseline gap-3 border-b border-[var(--line)] pb-6 fade-up">
     <div>
       <span class="eyebrow mb-2 block w-fit">Curated Journeys</span>
-      <h2 class="text-3xl font-display font-light text-[var(--ink)]">Studio Workshop Experiences</h2>
-      <p class="text-xs text-[var(--ink-soft)] uppercase tracking-widest font-semibold mt-2">Intimate Batches • Guided Personally by Priya</p>
+      <h2 class="text-3xl font-display font-light text-[var(--ink)]">Ways to Create With Us</h2>
     </div>
-    <a href="https://forms.gle/8tmBSaus2SWtknm78" target="_blank" rel="noopener noreferrer" class="btn-primary shrink-0">📋 Booking Enquiry Form</a>
+    <p class="text-xs text-[var(--ink-soft)] uppercase tracking-widest font-semibold">Intimate Batches • Guided Personally by Priya</p>
   </div>
 
-  <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-    <div class="xp-grid lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-x-5 items-stretch">
+  <div class="offer-grid grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8 items-stretch">
 
-      <div class="xp-card card p-5 fade-up">
-        <div class="xp-head">
-          <h3 class="xp-title">One-Time Pottery Experience <span class="xp-nowrap">| 2 Hours</span></h3>
-          <span class="xp-tag"><span class="xp-emoji">❤️</span>Relax</span>
-        </div>
-        <p class="xp-body">Enjoy a guided, two-hour pottery experience exploring both hand-building and the potter's wheel. Create something inspired by your imagination or our collection of ideas, and try throwing your very own pot with our guidance. Want to take your creations home? Opt for glazing and firing to turn your handmade pieces into finished ceramics to cherish!</p>
+    <article class="offer-card card fade-up">
+      <div class="flex items-center justify-between gap-3 mb-5">
+        <span class="offer-tag"><span class="offer-emoji">❤️</span>Relax</span>
+        <span class="offer-meta">2 Hours</span>
       </div>
-
-      <div class="xp-card card p-5 fade-up">
-        <div class="xp-head">
-          <h3 class="xp-title">Clay Dates for Couples <span class="xp-nowrap">| 2 Hours</span></h3>
-          <span class="xp-tag"><span class="xp-emoji">💕</span>Bond</span>
-        </div>
-        <p class="xp-body">Enjoy two hours of exclusive studio time with your partner! Get creative with hand-building and the potter's wheel, enjoy some fun-filled couple games and make something together. Capture beautiful memories along the way with photos in our aesthetic studio, garden and favourite swings. A date that's a little different, and a lot more memorable!</p>
+      <h3 class="offer-title mb-3">One-Time Pottery Experience</h3>
+      <p class="offer-body mb-6">Enjoy a guided, two-hour pottery experience exploring both hand-building and the potter's wheel. Create something inspired by your imagination or our collection of ideas, and try throwing your very own pot with our guidance. Want to take your creations home? Opt for glazing and firing to turn your handmade pieces into finished ceramics to cherish!</p>
+      <div class="offer-foot">
+        <span class="offer-deal">✦ Groups of 3+ save 10%</span>
+        <a href="https://wa.me/918277292337?text=Hi%20Priya%2c%20I'd%20like%20to%20book%20the%20One-Time%20Pottery%20Experience.%20Could%20you%20share%20the%20available%20slots%3F" target="_blank" rel="noopener noreferrer" class="offer-link">Enquire →</a>
       </div>
+    </article>
 
-      <div class="xp-card card p-5 fade-up">
-        <div class="xp-head">
-          <h3 class="xp-title">Pre/Post Wedding Photoshoot <span class="xp-nowrap">| 2 Hours</span></h3>
-          <span class="xp-tag"><span class="xp-emoji">👨‍👩‍👧</span>Memories</span>
-        </div>
-        <p class="xp-body">Turn your photoshoot into a beautiful pottery-inspired experience! Enjoy exclusive access to our aesthetic, romantic studio, complete with thoughtful props, pre-created ceramic pieces and picture-perfect corners. Play with clay, create on the potter's wheel or pose with our pottery creations. From our charming swings to the garden spaces, there's plenty to make your pictures special. Just bring your photographer, and we'll take care of the rest. Leave with beautiful memories, captured forever!</p>
+    <article class="offer-card card fade-up">
+      <div class="flex items-center justify-between gap-3 mb-5">
+        <span class="offer-tag"><span class="offer-emoji">💕</span>Bond</span>
+        <span class="offer-meta">2 Hours</span>
       </div>
-
-      <div class="xp-card card p-5 fade-up">
-        <div class="xp-head">
-          <h3 class="xp-title">Make Your Own Gifts</h3>
-          <span class="xp-tag"><span class="xp-emoji">🎁</span>Gift</span>
-        </div>
-        <p class="xp-body">Skip ordinary gift items. Learn to craft personalized, long-lasting custom ceramic keepsakes to commemorate important milestones for the people you love.</p>
+      <h3 class="offer-title mb-3">Clay Dates for Couples</h3>
+      <p class="offer-body mb-6">Enjoy two hours of exclusive studio time with your partner! Get creative with hand-building and the potter's wheel, enjoy some fun-filled couple games and make something together. Capture beautiful memories along the way with photos in our aesthetic studio, garden and favourite swings. A date that's a little different, and a lot more memorable!</p>
+      <div class="offer-foot">
+        <a href="https://wa.me/918277292337?text=Hi%20Priya%2c%20I'd%20like%20to%20book%20a%20Clay%20Date%20for%20Couples.%20Could%20you%20share%20the%20available%20slots%3F" target="_blank" rel="noopener noreferrer" class="offer-link">Enquire →</a>
       </div>
+    </article>
 
-      <div class="xp-card card p-5 fade-up">
-        <div class="xp-head">
-          <h3 class="xp-title">Summer &amp; Holidays</h3>
-          <span class="xp-tag"><span class="xp-emoji">🏺</span>Bond</span>
-        </div>
-        <p class="xp-body">Fun-filled, hands-on pottery sessions where kids explore clay, learn new skills and let their creativity flow. Give your child a holiday full of creativity and fun.</p>
+    <article class="offer-card card fade-up">
+      <div class="flex items-center justify-between gap-3 mb-5">
+        <span class="offer-tag"><span class="offer-emoji">📸</span>Memories</span>
+        <span class="offer-meta">2 Hours</span>
       </div>
-
-      <div class="xp-card card p-5 fade-up">
-        <div class="xp-head">
-          <h3 class="xp-title">Bespoke Dining Sets</h3>
-          <span class="xp-tag"><span class="xp-emoji">🏺</span>Master</span>
-        </div>
-        <p class="xp-body">Elevate your homeware. Build a uniform set of bespoke artisan plates, soup bowls, and serving dishes patterned explicitly to match your dining room aesthetics.</p>
+      <h3 class="offer-title mb-3">Pre/Post Wedding Photoshoot</h3>
+      <p class="offer-body mb-6">Turn your photoshoot into a beautiful pottery-inspired experience! Enjoy exclusive access to our aesthetic, romantic studio, complete with thoughtful props, pre-created ceramic pieces and picture-perfect corners. Play with clay, create on the potter's wheel or pose with our pottery creations. Just bring your photographer, and we'll take care of the rest.</p>
+      <div class="offer-foot">
+        <a href="https://wa.me/918277292337?text=Hi%20Priya%2c%20I'd%20like%20to%20enquire%20about%20the%20Pre%2fPost%20Wedding%20Photoshoot%20at%20the%20studio.%20Could%20you%20share%20the%20details%3F" target="_blank" rel="noopener noreferrer" class="offer-link">Enquire →</a>
       </div>
+    </article>
 
+    <article class="offer-card card fade-up">
+      <div class="flex items-center justify-between gap-3 mb-5">
+        <span class="offer-tag"><span class="offer-emoji">🤝</span>Friends &amp; Family</span>
+        <span class="offer-meta">2 Hours</span>
+      </div>
+      <h3 class="offer-title mb-3">Group Workshops</h3>
+      <p class="offer-body mb-6">Bring your people along! Friends catching up, small celebrations or a family outing: everyone makes their own piece side by side, exploring hand-building and the potter's wheel with Priya's guidance. Groups of any size are welcome, and kids can join in too.</p>
+      <div class="offer-foot">
+        <span class="offer-deal">✦ Groups of 3+ save 10%</span>
+        <a href="https://wa.me/918277292337?text=Hi%20Priya%2c%20I'd%20like%20to%20book%20a%20Group%20Workshop.%20Could%20you%20share%20the%20available%20slots%3F%20Our%20group%20size%20is%3A%20" target="_blank" rel="noopener noreferrer" class="offer-link">Enquire →</a>
+      </div>
+    </article>
+
+  </div>
+
+  <div class="space-y-4 fade-up">
+    <p class="text-[11px] font-bold uppercase tracking-[0.22em] text-[var(--ink-soft)]">Also Available</p>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div class="also-card card">
+        <span class="also-icon" aria-hidden="true">🎁</span>
+        <div class="flex-1 min-w-0">
+          <h4 class="font-display text-base text-[var(--ink)] font-medium">Make Your Own Gifts</h4>
+          <p class="text-xs text-[var(--ink-soft)] leading-relaxed">Craft personalised, long-lasting ceramic keepsakes for the people you love.</p>
+        </div>
+        <a href="https://wa.me/918277292337?text=Hi%20Priya%2c%20I'd%20like%20to%20know%20more%20about%20the%20Make%20Your%20Own%20Gifts%20sessions." target="_blank" rel="noopener noreferrer" class="offer-link shrink-0" style="--o-accent: var(--gold)">Enquire →</a>
+      </div>
+      <div class="also-card card">
+        <span class="also-icon" aria-hidden="true">🏺</span>
+        <div class="flex-1 min-w-0">
+          <h4 class="font-display text-base text-[var(--ink)] font-medium">Summer &amp; Holidays</h4>
+          <p class="text-xs text-[var(--ink-soft)] leading-relaxed">Hands-on holiday sessions where kids explore clay and let their creativity flow.</p>
+        </div>
+        <a href="#kids" class="offer-link shrink-0" style="--o-accent: var(--celadon)">Kids' Corner →</a>
+      </div>
     </div>
+  </div>
 
-    <div class="lg:col-span-5 card p-6 space-y-4 fade-up">
+  <div class="card p-6 md:p-8 space-y-4 fade-up">
       <div class="space-y-1">
         <span class="eyebrow">The Makers Gallery</span>
         <h4 class="font-display text-lg text-[var(--ink)] font-medium">First-Time Student Ceramic Creations</h4>
@@ -441,7 +445,6 @@
           <div class="w-[150px] sm:w-[170px] flex-none"><div class="aspect-square bg-[var(--paper)] rounded-xl overflow-hidden border border-[var(--line)] select-none pointer-events-none"><img src="MittiStudentArt22.jpeg" class="w-full h-full object-cover"></div></div>
         </div>
       </div>
-    </div>
   </div>
 
   <div class="bg-[var(--ink)] rounded-[28px] p-8 md:p-12 text-center space-y-4 shadow-md fade-up">
@@ -737,7 +740,7 @@
     <div class="space-y-3">
       <h4 class="text-white uppercase tracking-widest font-bold text-[10px]">Studio Coordinates</h4>
       <p class="text-gray-500">Pre-booking is mandatory to ensure single-wheel allocation.</p>
-      <a href="https://forms.gle/8tmBSaus2SWtknm78" target="_blank" rel="noopener noreferrer" class="inline-block bg-[var(--ember)] text-white text-[10px] font-bold uppercase px-4 py-2.5 rounded-full shadow-sm hover:bg-[#984c29] transition-colors">📋 Booking Enquiry Form</a>
+      <a href="https://forms.gle/8tmBSaus2SWtknm78" target="_blank" rel="noopener noreferrer" class="inline-block bg-[var(--ember)] text-white text-[10px] font-bold uppercase px-4 py-2.5 rounded-full shadow-sm hover:bg-[#984c29] transition-colors">Submit Booking Enquiry Form</a>
     </div>
   </div>
   <div class="max-w-6xl mx-auto px-5 md:px-6 pt-12 mt-12 border-t border-white/10 flex flex-col sm:flex-row justify-between text-[11px] text-gray-600">
