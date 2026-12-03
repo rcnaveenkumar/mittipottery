@@ -217,6 +217,64 @@
     border-color: color-mix(in srgb, var(--ember) 35%, transparent);
   }
 
+  /* ===== Course Tabs & Syllabus Accordions ===== */
+  .course-tab{
+    padding: 10px 20px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    transition: all .25s ease;
+    cursor: pointer;
+    border: 1.5px solid transparent;
+  }
+  .course-tab.active{
+    background: var(--ink);
+    color: #fff;
+    box-shadow: 0 2px 8px rgba(42,38,34,.15);
+  }
+  .course-tab:not(.active){
+    color: var(--ink-soft);
+    background: transparent;
+  }
+  .course-tab:not(.active):hover{
+    color: var(--ink);
+    background: rgba(255,255,255,.6);
+  }
+  .syllabus-item{
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--paper);
+    transition: border-color .25s ease, background .25s ease;
+  }
+  .syllabus-item[open]{
+    background: #FFFFFF;
+    border-color: color-mix(in srgb, var(--celadon) 55%, var(--line));
+  }
+  .syllabus-item > summary{
+    list-style: none;
+    cursor: pointer;
+    padding: 13px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .syllabus-item > summary::-webkit-details-marker{ display: none; }
+  .syllabus-item > summary .plus-icon{
+    color: var(--celadon-dark);
+    font-size: 16px;
+    line-height: 1;
+    transition: transform .25s ease;
+  }
+  .syllabus-item[open] > summary .plus-icon{
+    transform: rotate(45deg);
+  }
+
   @media (prefers-reduced-motion: reduce){
     .offer-card, .offer-card::after, .also-card, .step-card{ transition:none; }
     .offer-card:hover, .also-card:hover, .offer-card:hover::after, .step-card:hover{ transform:none; }
@@ -237,7 +295,7 @@
       <a href="#about" class="hover:text-[var(--celadon-dark)] transition-colors">The Studio</a>
       <a href="#studio-tour" class="hover:text-[var(--celadon-dark)] transition-colors">Studio Tour</a>
       <a href="#workshops" class="hover:text-[var(--celadon-dark)] transition-colors">Workshops</a>
-      <a href="#courses" class="hover:text-[var(--celadon-dark)] transition-colors">Beginner Course</a>
+      <a href="#courses" class="hover:text-[var(--celadon-dark)] transition-colors">Courses</a>
       <a href="#kids" class="hover:text-[var(--celadon-dark)] transition-colors">Kids' Corner</a>
       <a href="#products" class="hover:text-[var(--celadon-dark)] transition-colors">Custom Orders</a>
       <a href="#custom-sessions" class="hover:text-[var(--celadon-dark)] transition-colors">Group Events</a>
@@ -256,7 +314,7 @@
       <a href="#about" class="menu-link py-3 border-b border-[var(--line)]">The Studio</a>
       <a href="#studio-tour" class="menu-link py-3 border-b border-[var(--line)]">Studio Tour</a>
       <a href="#workshops" class="menu-link py-3 border-b border-[var(--line)]">Workshops</a>
-      <a href="#courses" class="menu-link py-3 border-b border-[var(--line)]">Beginner Course</a>
+      <a href="#courses" class="menu-link py-3 border-b border-[var(--line)]">Courses</a>
       <a href="#kids" class="menu-link py-3 border-b border-[var(--line)]">Kids' Corner</a>
       <a href="#products" class="menu-link py-3 border-b border-[var(--line)]">Custom Orders</a>
       <a href="#custom-sessions" class="menu-link py-3 border-b border-[var(--line)]">Group Events</a>
@@ -725,33 +783,203 @@
 
 <!-- COURSES -->
 <section id="courses" class="bg-[var(--paper-deep)]/60 py-20 md:py-24">
-  <div class="max-w-6xl mx-auto px-5 md:px-6 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-    <div class="lg:col-span-4 space-y-4 fade-up">
-      <span class="eyebrow">Structured Learning</span>
-      <h2 class="text-3xl font-display font-light text-[var(--ink)]">Beginner Pottery Course</h2>
-      <p class="text-sm text-[var(--ink-soft)] leading-relaxed">Design patterns created for absolute beginners who want to explore and conquer the fundamentals of pottery through both handbuilding and wheel throwing techniques, moving at a pace built for first-timers.</p>
-      <div class="card p-5">
-        <p class="text-xs tracking-wider uppercase font-bold text-[var(--ink)] mb-1">Course Structure</p>
-        <p class="text-sm font-bold text-[var(--celadon-dark)]">⏱️ 10 Sessions • 2 Hours Per Session</p>
+  <div class="max-w-6xl mx-auto px-5 md:px-6 space-y-10">
+
+    <!-- Section Header + Tab Switcher -->
+    <div class="flex flex-col md:flex-row justify-between md:items-end gap-6 border-b border-[var(--line)] pb-6 fade-up">
+      <div class="space-y-2">
+        <span class="eyebrow">Structured Learning</span>
+        <h2 class="text-3xl font-display font-light text-[var(--ink)]">Pottery Courses</h2>
+      </div>
+      <div class="inline-flex p-1.5 rounded-full bg-[var(--paper)] border border-[var(--line)] self-start md:self-auto" role="tablist" aria-label="Pottery Courses">
+        <button type="button" class="course-tab active" data-course="beginner" role="tab" aria-selected="true">Beginner Course</button>
+        <button type="button" class="course-tab" data-course="intermediate" role="tab" aria-selected="false">Intermediate Course</button>
       </div>
     </div>
-    <div class="lg:col-span-8 card p-7 md:p-10 space-y-8 fade-up">
-      <div>
-        <h4 class="font-display text-lg text-[var(--ink)] mb-4 border-b border-[var(--line)] pb-2">What You Will Learn</h4>
-        <ul class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs md:text-sm text-[var(--ink-soft)]">
-          <li class="flex gap-2"><span class="text-[var(--celadon-dark)] font-bold">✦</span> Basic handbuilding foundations</li>
-          <li class="flex gap-2"><span class="text-[var(--celadon-dark)] font-bold">✦</span> Clay preparation and wheel centering</li>
-          <li class="flex gap-2"><span class="text-[var(--celadon-dark)] font-bold">✦</span> Opening clay and pulling uniform walls</li>
-          <li class="flex gap-2"><span class="text-[var(--celadon-dark)] font-bold">✦</span> Forming cups, bowls, plates, and small pots</li>
-          <li class="flex gap-2"><span class="text-[var(--celadon-dark)] font-bold">✦</span> Trimming, turning, and refining foot rings</li>
-          <li class="flex gap-2"><span class="text-[var(--celadon-dark)] font-bold">✦</span> Introduction to studio glazing techniques</li>
-          <li class="sm:col-span-2 flex gap-2"><span class="text-[var(--celadon-dark)] font-bold">✦</span> Firing cycle steps: tracking greenware to finished ceramic pieces</li>
-        </ul>
+
+    <!-- PANEL 1: BEGINNER POTTERY COURSE -->
+    <div id="course-panel-beginner" class="course-panel grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+      <div class="lg:col-span-4 space-y-5 fade-up">
+        <div class="space-y-3">
+          <span class="inline-block text-[10px] font-bold uppercase tracking-[0.18em] px-3 py-1 rounded-full bg-[var(--celadon-tint)] text-[var(--celadon-dark)]">Level 01 · Complete Beginners</span>
+          <h3 class="text-2xl md:text-3xl font-display font-light text-[var(--ink)]">Beginner Pottery Course</h3>
+          <p class="text-sm text-[var(--ink-soft)] leading-relaxed">
+            Designed for complete beginners who want to explore the fundamentals of pottery through handbuilding, basic sculpting, and wheel throwing. Move at an unhurried, supportive pace—guided personally by Priya from your first lump of clay to your finished, glazed pieces.
+          </p>
+        </div>
+
+        <div class="card p-5 space-y-2">
+          <p class="text-[11px] tracking-wider uppercase font-bold text-[var(--ink)]">Course Structure</p>
+          <p class="text-sm font-bold text-[var(--celadon-dark)]">⏱️ 10 Sessions • 2 Hours Per Session</p>
+          <p class="text-xs text-[var(--ink-soft)]">Small intimate batches · Guided personally by Priya</p>
+        </div>
+
+        <div class="pt-1">
+          <a href="https://wa.me/918277292337?text=Hi%20Priya%2c%20I'm%20interested%20in%20the%20Beginner%20Pottery%20Course.%20Could%20you%20share%20the%20upcoming%20batch%20dates%20and%20details%3F" target="_blank" rel="noopener noreferrer" class="btn-ember w-full sm:w-auto">
+            Enquire for Batch Dates →
+          </a>
+        </div>
       </div>
-      <div class="bg-[var(--paper)] p-6 rounded-2xl border border-[var(--line)] text-sm text-[var(--ink-soft)] leading-relaxed">
-        All premium raw clays, specialized tools, and aprons are completely provided. Your enrollment covers the complete firing and processing cycles for underglazes and glazes for <strong class="text-[var(--ember)] font-semibold">up to 5 selected pieces</strong>.
+
+      <div class="lg:col-span-8 card p-7 md:p-10 space-y-8 fade-up">
+        <div>
+          <h4 class="font-display text-lg text-[var(--ink)] mb-4 border-b border-[var(--line)] pb-2">What You Will Learn</h4>
+          <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-xs md:text-sm text-[var(--ink-soft)]">
+            <li class="flex gap-2.5"><span class="text-[var(--celadon-dark)] font-bold">✦</span> Basic handbuilding &amp; foundational sculpting techniques</li>
+            <li class="flex gap-2.5"><span class="text-[var(--celadon-dark)] font-bold">✦</span> Clay preparation (wedging) &amp; wheel centering</li>
+            <li class="flex gap-2.5"><span class="text-[var(--celadon-dark)] font-bold">✦</span> Opening clay &amp; pulling uniform cylindrical walls</li>
+            <li class="flex gap-2.5"><span class="text-[var(--celadon-dark)] font-bold">✦</span> Creating functional pieces: cups, bowls, plates &amp; small pots</li>
+            <li class="flex gap-2.5"><span class="text-[var(--celadon-dark)] font-bold">✦</span> Trimming, turning &amp; refining your work</li>
+            <li class="flex gap-2.5"><span class="text-[var(--celadon-dark)] font-bold">✦</span> Introduction to basic studio glazing techniques</li>
+            <li class="sm:col-span-2 flex gap-2.5"><span class="text-[var(--celadon-dark)] font-bold">✦</span> Understanding the firing process, from greenware to the finished ceramic piece</li>
+          </ul>
+        </div>
+
+        <!-- 10-Session Syllabus Accordion -->
+        <div class="space-y-3">
+          <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-[var(--celadon-dark)]">Session-by-Session Syllabus</p>
+          <div class="space-y-2.5">
+            <details class="syllabus-item" open>
+              <summary>
+                <span>Sessions 1–2 · Handbuilding &amp; Basic Sculpting</span>
+                <span class="plus-icon">+</span>
+              </summary>
+              <div class="px-4 pb-4 text-xs text-[var(--ink-soft)] leading-relaxed border-t border-[var(--line)] pt-3">
+                Introduction to clay bodies, moisture stages, and clay preparation (wedging). Learn pinch pottery, coil and slab building, and introductory sculptural forms with surface textures.
+              </div>
+            </details>
+
+            <details class="syllabus-item">
+              <summary>
+                <span>Sessions 3–6 · Wheel Throwing Essentials</span>
+                <span class="plus-icon">+</span>
+              </summary>
+              <div class="px-4 pb-4 text-xs text-[var(--ink-soft)] leading-relaxed border-t border-[var(--line)] pt-3">
+                Get comfortable at the potter's wheel—practicing posture, centering clay, opening evenly, pulling uniform walls, and shaping functional cups, bowls, plates, and small pots.
+              </div>
+            </details>
+
+            <details class="syllabus-item">
+              <summary>
+                <span>Sessions 7–8 · Trimming &amp; Refining</span>
+                <span class="plus-icon">+</span>
+              </summary>
+              <div class="px-4 pb-4 text-xs text-[var(--ink-soft)] leading-relaxed border-t border-[var(--line)] pt-3">
+                Once pieces reach the leather-hard stage, learn how to flip, center, and trim excess clay on the wheel to refine rims, foot rings, and decorative surface details.
+              </div>
+            </details>
+
+            <details class="syllabus-item">
+              <summary>
+                <span>Sessions 9–10 · Glazing &amp; The Kiln Cycle</span>
+                <span class="plus-icon">+</span>
+              </summary>
+              <div class="px-4 pb-4 text-xs text-[var(--ink-soft)] leading-relaxed border-t border-[var(--line)] pt-3">
+                Understand the complete kiln journey from greenware and bisque firing to final glaze firing. Select your top 5 pieces and apply food-safe studio glazes.
+              </div>
+            </details>
+          </div>
+        </div>
+
+        <div class="bg-[var(--paper)] p-6 rounded-2xl border border-[var(--line)] text-sm text-[var(--ink-soft)] leading-relaxed">
+          All clay, specialized tools, and aprons are completely provided. Your enrollment includes firing and glazing for <strong class="text-[var(--ember)] font-semibold">up to 5 selected pieces</strong>, ready for collection after firing.
+        </div>
       </div>
     </div>
+
+    <!-- PANEL 2: INTERMEDIATE POTTERY COURSE -->
+    <div id="course-panel-intermediate" class="course-panel hidden grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+      <div class="lg:col-span-4 space-y-5">
+        <div class="space-y-3">
+          <span class="inline-block text-[10px] font-bold uppercase tracking-[0.18em] px-3 py-1 rounded-full bg-[var(--ember-tint)] text-[#8A4424]">Level 02 · Skill Progression</span>
+          <h3 class="text-2xl md:text-3xl font-display font-light text-[var(--ink)]">Intermediate Pottery Course</h3>
+          <p class="text-sm text-[var(--ink-soft)] leading-relaxed">
+            Designed for pottery enthusiasts who have completed a beginner course or have basic pottery experience and want to deepen their skills across advanced wheel throwing, handbuilding, and sculptural forms—combining structured mentorship with dedicated practice time.
+          </p>
+        </div>
+
+        <div class="card p-5 space-y-2">
+          <p class="text-[11px] tracking-wider uppercase font-bold text-[var(--ink)]">Course Structure</p>
+          <p class="text-sm font-bold text-[var(--ember)]">⏱️ 5 Guided + 5 Practice Sessions</p>
+          <p class="text-xs text-[var(--ink-soft)]">2 hours per session · End-to-end guidance through making, finishing, glazing &amp; firing</p>
+        </div>
+
+        <div class="pt-1">
+          <a href="https://wa.me/918277292337?text=Hi%20Priya%2c%20I'm%20interested%20in%20the%20Intermediate%20Pottery%20Course.%20Could%20you%20share%20the%20upcoming%20batch%20dates%20and%20details%3F" target="_blank" rel="noopener noreferrer" class="btn-ember w-full sm:w-auto">
+            Enquire for Batch Dates →
+          </a>
+        </div>
+      </div>
+
+      <div class="lg:col-span-8 card p-7 md:p-10 space-y-8">
+        <div>
+          <h4 class="font-display text-lg text-[var(--ink)] mb-4 border-b border-[var(--line)] pb-2">What You Will Learn</h4>
+          <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-xs md:text-sm text-[var(--ink-soft)]">
+            <li class="flex gap-2.5"><span class="text-[var(--ember)] font-bold">✦</span> Refining handbuilding &amp; exploring more advanced forms</li>
+            <li class="flex gap-2.5"><span class="text-[var(--ember)] font-bold">✦</span> Clay sculpting, relief work &amp; expressive sculptural forms</li>
+            <li class="flex gap-2.5"><span class="text-[var(--ember)] font-bold">✦</span> Clay preparation, centering &amp; improved wheel control</li>
+            <li class="flex gap-2.5"><span class="text-[var(--ember)] font-bold">✦</span> Throwing taller &amp; more refined cylindrical forms</li>
+            <li class="flex gap-2.5"><span class="text-[var(--ember)] font-bold">✦</span> Creating functional pottery with greater precision &amp; consistency</li>
+            <li class="flex gap-2.5"><span class="text-[var(--ember)] font-bold">✦</span> Exploring varied shapes, handles, attachments &amp; surface details</li>
+            <li class="flex gap-2.5"><span class="text-[var(--ember)] font-bold">✦</span> Trimming, refining &amp; finishing pieces professionally</li>
+            <li class="flex gap-2.5"><span class="text-[var(--ember)] font-bold">✦</span> Decorating techniques, surface textures &amp; glazing combinations</li>
+            <li class="flex gap-2.5"><span class="text-[var(--ember)] font-bold">✦</span> Understanding common pottery defects &amp; improving your work</li>
+            <li class="flex gap-2.5"><span class="text-[var(--ember)] font-bold">✦</span> Deepening firing knowledge: how clay &amp; glaze behave in the kiln</li>
+          </ul>
+        </div>
+
+        <!-- 10-Session Syllabus Accordion -->
+        <div class="space-y-3">
+          <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-[#8A4424]">Session-by-Session Syllabus (Guided + Practice)</p>
+          <div class="space-y-2.5">
+            <details class="syllabus-item" open>
+              <summary>
+                <span>Sessions 1–2 · Advanced Handbuilding &amp; Clay Sculpting</span>
+                <span class="plus-icon">+</span>
+              </summary>
+              <div class="px-4 pb-4 text-xs text-[var(--ink-soft)] leading-relaxed border-t border-[var(--line)] pt-3">
+                Refine handbuilding joinery to construct complex composite structures, explore three-dimensional clay sculpting, and build expressive relief and sculptural forms.
+              </div>
+            </details>
+
+            <details class="syllabus-item">
+              <summary>
+                <span>Sessions 3–5 · Height, Precision &amp; Wheel Control</span>
+                <span class="plus-icon">+</span>
+              </summary>
+              <div class="px-4 pb-4 text-xs text-[var(--ink-soft)] leading-relaxed border-t border-[var(--line)] pt-3">
+                Master centering larger clay weights with improved wheel control, pull taller and thinner cylindrical forms, and throw consistent, repeatable functional sets.
+              </div>
+            </details>
+
+            <details class="syllabus-item">
+              <summary>
+                <span>Sessions 6–8 · Handles, Attachments &amp; Pro Trimming</span>
+                <span class="plus-icon">+</span>
+              </summary>
+              <div class="px-4 pb-4 text-xs text-[var(--ink-soft)] leading-relaxed border-t border-[var(--line)] pt-3">
+                Pull ergonomic handles, craft lids and spouts, execute clean professional foot-ring trimming, and diagnose common throwing, warping, or drying defects.
+              </div>
+            </details>
+
+            <details class="syllabus-item">
+              <summary>
+                <span>Sessions 9–10 · Layered Glazing &amp; Kiln Behavior</span>
+                <span class="plus-icon">+</span>
+              </summary>
+              <div class="px-4 pb-4 text-xs text-[var(--ink-soft)] leading-relaxed border-t border-[var(--line)] pt-3">
+                Experiment with surface textures, decorative slips/underglazes, and layered glaze combinations while learning how clay bodies and glazes interact during firing.
+              </div>
+            </details>
+          </div>
+        </div>
+
+        <div class="bg-[var(--paper)] p-6 rounded-2xl border border-[var(--line)] text-sm text-[var(--ink-soft)] leading-relaxed">
+          All clay, specialized tools, and aprons are provided, with personalized guidance throughout the making, finishing, glazing, and firing process. Includes firing and glazing for <strong class="text-[var(--ember)] font-semibold">up to 5 selected pieces</strong>, ready for collection after firing.
+        </div>
+      </div>
+    </div>
+
   </div>
 </section>
 
@@ -1034,6 +1262,31 @@
     menuToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
   });
   document.querySelectorAll('#mobile-menu a').forEach(a => a.addEventListener('click', closeMenu));
+
+  // course tabs (Beginner vs Intermediate)
+  const courseTabs = document.querySelectorAll('.course-tab');
+  const coursePanels = {
+    beginner: document.getElementById('course-panel-beginner'),
+    intermediate: document.getElementById('course-panel-intermediate')
+  };
+  courseTabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      const selected = tab.getAttribute('data-course');
+      courseTabs.forEach(t => {
+        const isActive = t === tab;
+        t.classList.toggle('active', isActive);
+        t.setAttribute('aria-selected', isActive ? 'true' : 'false');
+      });
+      Object.entries(coursePanels).forEach(([key, panel]) => {
+        if (!panel) return;
+        if (key === selected) {
+          panel.classList.remove('hidden');
+        } else {
+          panel.classList.add('hidden');
+        }
+      });
+    });
+  });
 
   // scroll reveal
   const revealEls = document.querySelectorAll('.fade-up');
