@@ -131,18 +131,27 @@
   .offer-card > *{ position:relative; z-index:1; }
   .offer-card:hover{ transform: translateY(-5px); border-color: var(--o-accent); box-shadow: 0 2px 4px rgba(42,38,34,.05), 0 20px 38px -18px rgba(42,38,34,.32); }
   .offer-card:hover::after{ opacity:.22; transform: rotate(40deg) scale(1.08); }
-  /* collapsible "what's included" panel inside a card */
+  /* collapsible "what's included" panel inside a card — crisp white pill so it never looks like the discount badge */
   .offer-details{ margin: 0 0 1.25rem; }
   .offer-details > summary{
-    list-style:none; cursor:pointer; display:inline-flex; align-items:center; gap:.5rem;
-    font-size:.6875rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color: var(--o-ink);
-    padding:.5rem .9rem; border-radius:999px; border:1px solid color-mix(in srgb, var(--o-accent) 40%, transparent);
-    background: var(--o-tint); transition: background .25s ease;
+    list-style:none; cursor:pointer; display:inline-flex; align-items:center; gap:.55rem;
+    font-size:.6875rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color: var(--ink);
+    padding:.5rem .95rem; border-radius:999px;
+    border:1.5px solid color-mix(in srgb, var(--o-accent) 55%, var(--line));
+    background: #FFFFFF;
+    box-shadow: 0 1px 2px rgba(42,38,34,.05);
+    transition: background .25s ease, border-color .25s ease, transform .2s ease;
   }
   .offer-details > summary::-webkit-details-marker{ display:none; }
-  .offer-details > summary::after{ content:'+'; font-size:1rem; line-height:1; transition: transform .25s ease; }
+  .offer-details > summary::after{
+    content:'+'; font-size:1rem; line-height:1; color: var(--o-ink);
+    transition: transform .25s ease;
+  }
   .offer-details[open] > summary::after{ transform: rotate(45deg); }
-  .offer-details > summary:hover{ background: color-mix(in srgb, var(--o-accent) 18%, white); }
+  .offer-details > summary:hover{
+    background: var(--paper);
+    border-color: var(--o-accent);
+  }
   .offer-details > summary:focus-visible{ outline:2px solid var(--o-accent); outline-offset:3px; }
   .offer-rows{ margin:1rem 0 0; border-top:1px solid var(--line); }
   .offer-rows > div{ display:grid; grid-template-columns: 1fr; gap:.15rem; padding:.7rem 0; border-bottom:1px solid var(--line); }
@@ -449,7 +458,21 @@
         <span class="offer-meta">2 Hours</span>
       </div>
       <h3 class="offer-title mb-3">Clay Dates for Couples</h3>
-      <p class="offer-body mb-6">Enjoy two hours of exclusive studio time with your partner! Get creative with hand-building and the potter's wheel, enjoy some fun-filled couple games and make something together. Capture beautiful memories along the way with photos in our aesthetic studio, garden and favourite swings. A date that's a little different, and a lot more memorable!</p>
+      <p class="offer-body mb-5">Enjoy two hours of exclusive studio time with your partner! Get creative with hand-building and the potter's wheel, enjoy some fun-filled couple games and make something together. Capture beautiful memories along the way with photos in our aesthetic studio, garden and favourite swings. A date that's a little different, and a lot more memorable!</p>
+      <details class="offer-details">
+        <summary>What's included</summary>
+        <dl class="offer-rows">
+          <div><dt>Private studio</dt><dd>Two hours of exclusive studio time reserved just for the two of you—no mixed batches.</dd></div>
+          <div><dt>Create together</dt><dd>Hand-build side by side using your own ideas, or browse our studio idea album and pottery books for inspiration.</dd></div>
+          <div><dt>Couple games</dt><dd>Lighthearted, clay-themed prompts and mini-challenges designed to spark laughs and collaboration.</dd></div>
+          <div><dt>On the wheel</dt><dd>Each of you gets guided time on the potter's wheel with Priya helping you throw your own keepsake piece.</dd></div>
+          <div><dt>Photo corners</dt><dd>Unhurried time to click pictures in our sunlit studio, garden, and favourite swings.</dd></div>
+          <div><dt>Glaze &amp; fire <span class="opt">(optional)</span></dt><dd>Once your pieces dry, return to glaze them together—or leave the finishing to us.</dd></div>
+          <div><dt>Ready to collect</dt><dd>Food-safe finished ceramics ready for pickup 3–4 weeks after your date.</dd></div>
+          <div><dt>All included</dt><dd>Aprons, stoneware clay, tools, and potter's wheels.</dd></div>
+          <div><dt>Booking</dt><dd>Advance booking required. You can reschedule up to 24 hours before your session.</dd></div>
+        </dl>
+      </details>
       <div class="offer-foot">
         <a href="https://wa.me/918277292337?text=Hi%20Priya%2c%20I'd%20like%20to%20book%20a%20Clay%20Date%20for%20Couples.%20Could%20you%20share%20the%20available%20slots%3F" target="_blank" rel="noopener noreferrer" class="offer-link">Enquire →</a>
       </div>
@@ -461,7 +484,18 @@
         <span class="offer-meta">2 Hours</span>
       </div>
       <h3 class="offer-title mb-3">Pre/Post Wedding Photoshoot</h3>
-      <p class="offer-body mb-6">Turn your photoshoot into a beautiful pottery-inspired experience! Enjoy exclusive access to our aesthetic, romantic studio, complete with thoughtful props, pre-created ceramic pieces and picture-perfect corners. Play with clay, create on the potter's wheel or pose with our pottery creations. Just bring your photographer, and we'll take care of the rest.</p>
+      <p class="offer-body mb-5">Turn your photoshoot into a beautiful pottery-inspired experience! Enjoy exclusive access to our aesthetic, romantic studio, complete with thoughtful props, pre-created ceramic pieces and picture-perfect corners. Play with clay, create on the potter's wheel or pose with our pottery creations. Just bring your photographer, and we'll take care of the rest.</p>
+      <details class="offer-details">
+        <summary>What's included</summary>
+        <dl class="offer-rows">
+          <div><dt>Exclusive access</dt><dd>Two private hours across our indoor studio, garden, and swing corners—with no other sessions running simultaneously.</dd></div>
+          <div><dt>Props &amp; ceramics</dt><dd>Full access to Priya's handcrafted stoneware pieces, raw clay, and aesthetic studio backdrops.</dd></div>
+          <div><dt>Wheel &amp; clay setup</dt><dd>Guided setup for candid shots at the potter's wheel or hand-building together.</dd></div>
+          <div><dt>Your photographer</dt><dd>Bring your own photographer and camera gear; we keep the space styled and ready before you arrive.</dd></div>
+          <div><dt>Keep your piece <span class="opt">(optional)</span></dt><dd>Want to preserve the pot you threw during the shoot? Opt for glazing and kiln firing (ready in 3–4 weeks).</dd></div>
+          <div><dt>Booking</dt><dd>Advance booking required. You can reschedule up to 24 hours before your shoot.</dd></div>
+        </dl>
+      </details>
       <div class="offer-foot">
         <a href="https://wa.me/918277292337?text=Hi%20Priya%2c%20I'd%20like%20to%20enquire%20about%20the%20Pre%2fPost%20Wedding%20Photoshoot%20at%20the%20studio.%20Could%20you%20share%20the%20details%3F" target="_blank" rel="noopener noreferrer" class="offer-link">Enquire →</a>
       </div>
@@ -473,7 +507,20 @@
         <span class="offer-meta">2 Hours</span>
       </div>
       <h3 class="offer-title mb-3">Group Workshops</h3>
-      <p class="offer-body mb-6">Bring your people along! Friends catching up, small celebrations or a family outing: everyone makes their own piece side by side, exploring hand-building and the potter's wheel with Priya's guidance. Groups of any size are welcome, and kids can join in too.</p>
+      <p class="offer-body mb-5">Bring your people along! Friends catching up, small celebrations or a family outing: everyone makes their own piece side by side, exploring hand-building and the potter's wheel with Priya's guidance. Groups of any size are welcome, and kids can join in too.</p>
+      <details class="offer-details">
+        <summary>What's included</summary>
+        <dl class="offer-rows">
+          <div><dt>For any gathering</dt><dd>Ideal for anniversaries, friend reunions, family outings, or small team offsites.</dd></div>
+          <div><dt>Clay &amp; wheel</dt><dd>Everyone gets hands-on time sculpting at the table plus guided turns on the potter's wheel with Priya.</dd></div>
+          <div><dt>Ideas &amp; books</dt><dd>Browse our studio idea album, pottery books, and finished samples if you aren't sure what to make.</dd></div>
+          <div><dt>All ages welcome</dt><dd>Beginners of all skill levels—and kids—can join right in.</dd></div>
+          <div><dt>Glaze &amp; fire <span class="opt">(optional)</span></dt><dd>Return in about a week to glaze your pieces as a group, or let us finish them for pickup in 3–4 weeks.</dd></div>
+          <div><dt>All included</dt><dd>Aprons, clay, tools, and potter's wheels.</dd></div>
+          <div><dt>Group offer</dt><dd>10% off for groups of 3 or more.</dd></div>
+          <div><dt>Booking</dt><dd>Advance booking required. You can reschedule up to 24 hours before your session.</dd></div>
+        </dl>
+      </details>
       <div class="offer-foot">
         <span class="offer-deal">✦ Groups of 3+ save 10%</span>
         <a href="https://wa.me/918277292337?text=Hi%20Priya%2c%20I'd%20like%20to%20book%20a%20Group%20Workshop.%20Could%20you%20share%20the%20available%20slots%3F%20Our%20group%20size%20is%3A%20" target="_blank" rel="noopener noreferrer" class="offer-link">Enquire →</a>
