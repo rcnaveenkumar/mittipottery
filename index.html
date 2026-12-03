@@ -110,6 +110,8 @@
   .offer-grid > .offer-card{ --o-accent: var(--celadon); --o-ink: var(--celadon-dark); --o-tint: var(--celadon-tint); }
   .offer-grid > .offer-card:nth-child(2){ --o-accent: var(--ember); --o-ink: #8A4424; --o-tint: var(--ember-tint); }
   .offer-grid > .offer-card:nth-child(3){ --o-accent: var(--gold); --o-ink: #7E6030; --o-tint: #F1E7D2; }
+  /* when a card's details are open, stop the neighbouring card stretching to match */
+  .offer-grid:has(details[open]){ align-items: start; }
   .offer-card{
     position: relative; display: flex; flex-direction: column; overflow: hidden;
     padding: 1.75rem 1.5rem 1.5rem; border-radius: 24px;
@@ -129,6 +131,28 @@
   .offer-card > *{ position:relative; z-index:1; }
   .offer-card:hover{ transform: translateY(-5px); border-color: var(--o-accent); box-shadow: 0 2px 4px rgba(42,38,34,.05), 0 20px 38px -18px rgba(42,38,34,.32); }
   .offer-card:hover::after{ opacity:.22; transform: rotate(40deg) scale(1.08); }
+  /* collapsible "what's included" panel inside a card */
+  .offer-details{ margin: 0 0 1.25rem; }
+  .offer-details > summary{
+    list-style:none; cursor:pointer; display:inline-flex; align-items:center; gap:.5rem;
+    font-size:.6875rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color: var(--o-ink);
+    padding:.5rem .9rem; border-radius:999px; border:1px solid color-mix(in srgb, var(--o-accent) 40%, transparent);
+    background: var(--o-tint); transition: background .25s ease;
+  }
+  .offer-details > summary::-webkit-details-marker{ display:none; }
+  .offer-details > summary::after{ content:'+'; font-size:1rem; line-height:1; transition: transform .25s ease; }
+  .offer-details[open] > summary::after{ transform: rotate(45deg); }
+  .offer-details > summary:hover{ background: color-mix(in srgb, var(--o-accent) 18%, white); }
+  .offer-details > summary:focus-visible{ outline:2px solid var(--o-accent); outline-offset:3px; }
+  .offer-rows{ margin:1rem 0 0; border-top:1px solid var(--line); }
+  .offer-rows > div{ display:grid; grid-template-columns: 1fr; gap:.15rem; padding:.7rem 0; border-bottom:1px solid var(--line); }
+  .offer-rows > div:last-child{ border-bottom:0; }
+  .offer-rows dt{ font-size:.8125rem; font-weight:600; color: var(--ink); }
+  .offer-rows dd{ margin:0; font-size:.8125rem; line-height:1.6; color: var(--ink-soft); }
+  .offer-rows .opt{ font-weight:500; color: var(--o-ink); }
+  @media (min-width: 640px){
+    .offer-rows > div{ grid-template-columns: 8.25rem 1fr; gap:1rem; }
+  }
   .offer-tag{
     display:inline-flex; align-items:center; gap:.35rem; padding:.3125rem .75rem; border-radius:999px;
     font-size:.625rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; line-height:1;
@@ -212,7 +236,7 @@
     </div>
     <a href="https://wa.me/918277292337" target="_blank" rel="noopener noreferrer" class="hidden lg:inline-flex btn-whatsapp shrink-0">
       <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.6 5.96L0 24l6.33-1.66a11.87 11.87 0 0 0 5.73 1.46h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42zM12.07 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.76.98 1-3.66-.24-.38a9.85 9.85 0 0 1-1.51-5.25c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 0 1 2.9 7c0 5.46-4.44 9.89-9.89 9.89zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35z"/></svg>
-      <span>Chat with Us</span>
+      <span>Book via WhatsApp</span>
     </a>
     <button id="menu-toggle" class="lg:hidden flex flex-col gap-[6px] p-2 -mr-2" aria-label="Toggle menu" aria-expanded="false">
       <span class="menu-line"></span><span class="menu-line"></span><span class="menu-line"></span>
@@ -396,7 +420,23 @@
         <span class="offer-meta">2 Hours</span>
       </div>
       <h3 class="offer-title mb-3">One-Time Pottery Experience</h3>
-      <p class="offer-body mb-6">Enjoy a guided, two-hour pottery experience exploring both hand-building and the potter's wheel. Create something inspired by your imagination or our collection of ideas, and try throwing your very own pot with our guidance. Want to take your creations home? Opt for glazing and firing to turn your handmade pieces into finished ceramics to cherish!</p>
+      <p class="offer-body mb-5">Enjoy a guided, two-hour pottery experience exploring both hand-building and the potter's wheel. Create something inspired by your imagination or our collection of ideas, and try throwing your very own pot with our guidance. Want to take your creations home? Opt for glazing and firing to turn your handmade pieces into finished ceramics to cherish!</p>
+      <details class="offer-details">
+        <summary>What's included</summary>
+        <dl class="offer-rows">
+          <div><dt>Meet the clay</dt><dd>Feel how raw earth behaves in your hands, and how it becomes lasting ceramic.</dd></div>
+          <div><dt>Shape by hand</dt><dd>Build forms directly with your fingers and palms, starting from a simple lump of clay.</dd></div>
+          <div><dt>Find your idea</dt><dd>Start with your own imagination, or take inspiration from our idea album, pottery books by renowned potters and Priya's own ceramics. The books and album stay in the studio for you to browse during your session.</dd></div>
+          <div><dt>On the wheel</dt><dd>Take your turn at the potter's wheel and throw your very own pot, with Priya guiding your hands.</dd></div>
+          <div><dt>Finishing touches</dt><dd>Refine edges and add carvings or textures that make the piece yours.</dd></div>
+          <div><dt>Glaze &amp; fire <span class="opt">(optional)</span></dt><dd>Once your piece has dried, come back to glaze it yourself, or let us finish it for you.</dd></div>
+          <div><dt>Ready to collect</dt><dd>Your finished, food-safe ceramics are ready to collect 3–4 weeks after your session.</dd></div>
+          <div><dt>All included</dt><dd>Apron, clay, tools and the potter's wheel.</dd></div>
+          <div><dt>Who can join</dt><dd>Beginners of all ages. Kids are welcome too.</dd></div>
+          <div><dt>Group offer</dt><dd>10% off for groups of 3 or more.</dd></div>
+          <div><dt>Booking</dt><dd>Advance booking required. You can reschedule up to 24 hours before your session.</dd></div>
+        </dl>
+      </details>
       <div class="offer-foot">
         <span class="offer-deal">✦ Groups of 3+ save 10%</span>
         <a href="https://wa.me/918277292337?text=Hi%20Priya%2c%20I'd%20like%20to%20book%20the%20One-Time%20Pottery%20Experience.%20Could%20you%20share%20the%20available%20slots%3F" target="_blank" rel="noopener noreferrer" class="offer-link">Enquire →</a>
@@ -895,9 +935,9 @@
     <div class="flex gap-3 w-full sm:w-auto">
       <a href="https://wa.me/918277292337?text=Hi%20Mitti%20Studio!%20I'm%20interested%20in%20booking%20a%20pottery%20session%20or%20workshop.%20Could%20you%20share%20details%20on%20current%20availability%3F" target="_blank" rel="noopener noreferrer" class="flex-1 sm:flex-none btn-whatsapp">
         <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.6 5.96L0 24l6.33-1.66a11.87 11.87 0 0 0 5.73 1.46h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42zM12.07 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.76.98 1-3.66-.24-.38a9.85 9.85 0 0 1-1.51-5.25c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 0 1 2.9 7c0 5.46-4.44 9.89-9.89 9.89zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35z"/></svg>
-        <span>Chat with Us</span>
+        <span>Book via WhatsApp</span>
       </a>
-      <a href="https://forms.gle/8tmBSaus2SWtknm78" target="_blank" rel="noopener noreferrer" class="flex-1 sm:flex-none btn-primary">📋 Booking Enquiry</a>
+      <a href="https://forms.gle/8tmBSaus2SWtknm78" target="_blank" rel="noopener noreferrer" class="flex-1 sm:flex-none btn-primary">📋 Booking Enquiry Form</a>
     </div>
   </div>
 </div>
